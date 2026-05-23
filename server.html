@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>നാവൽപഴം</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0b0613;
+overflow-x:hidden;
+color:white;
+}
+
+/* PETAL BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:url('BACKGROUND_IMAGE_HERE');
+background-size:cover;
+background-position:center;
+filter:blur(2px) brightness(0.4);
+z-index:-2;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,0.05);
+border-bottom:1px solid rgba(255,255,255,0.1);
+z-index:999;
+}
+
+nav h1{
+font-size:32px;
+color:#ff7ad9;
+text-shadow:0 0 20px #ff4dc4;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#ff7ad9;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:100px 20px;
+}
+
+.hero img{
+width:220px;
+border-radius:50%;
+border:5px solid #ff7ad9;
+box-shadow:0 0 40px #ff4dc4;
+animation:float 3s ease-in-out infinite;
+}
+
+.hero h2{
+font-size:80px;
+margin-top:30px;
+color:#fff;
+text-shadow:0 0 25px #ff4dc4;
+}
+
+.hero p{
+max-width:850px;
+margin-top:20px;
+font-size:18px;
+line-height:1.8;
+opacity:0.8;
+}
+
+.buttons{
+margin-top:40px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.buttons a{
+padding:16px 40px;
+border-radius:15px;
+background:linear-gradient(45deg,#ff4dc4,#b84dff);
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.4s;
+box-shadow:0 0 20px rgba(255,77,196,0.5);
+}
+
+.buttons a:hover{
+transform:translateY(-5px) scale(1.05);
+}
+
+/* SECTIONS */
+
+section{
+padding:120px 10%;
+}
+
+.title{
+text-align:center;
+font-size:55px;
+margin-bottom:60px;
+color:#ff7ad9;
+text-shadow:0 0 20px #ff4dc4;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.1);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(255,77,196,0.5);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#ff7ad9;
+font-size:28px;
+}
+
+/* STAFF */
+
+.staff-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:30px;
+}
+
+.staff{
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:25px;
+text-align:center;
+transition:0.4s;
+backdrop-filter:blur(10px);
+}
+
+.staff:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(255,77,196,0.4);
+}
+
+.staff img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:20px;
+border:4px solid #ff7ad9;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:20px;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+background:rgba(255,255,255,0.05);
+margin-top:50px;
+border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* FLOAT */
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0px);}
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav{
+padding:20px;
+}
+
+nav ul{
+display:none;
+}
+
+.hero h2{
+font-size:45px;
+}
+
+.title{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h1>നാവൽപഴം</h1>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#staff">Staff</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<img src="/images/logo.PNG">
+
+<h2>നാവൽപഴം</h2>
+
+<p>
+Welcome to നാവൽപഴം — a beautiful aesthetic Discord community filled with friendships,
+gaming, confessions, music, events, chill vibes, and an active loving community.
+Join us and become part of the family 💜
+</p>
+
+<div class="buttons">
+
+<a href="https://discord.gg/ypCrNwZuGZ">Join Server</a>
+
+<a href="#about">Explore</a>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h1 class="title">About Server</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>Community</h3>
+<p>
+Friendly aesthetic community with active chats and amazing members.
+</p>
+</div>
+
+<div class="card">
+<h3>Confessions</h3>
+<p>
+Anonymous confession system with fun reactions and moderation.
+</p>
+</div>
+
+<div class="card">
+<h3>Events</h3>
+<p>
+Weekly giveaways, gaming nights, music sessions and server activities.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section id="features">
+
+<h1 class="title">Features</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>Gaming</h3>
+<p>Play games with community members anytime.</p>
+</div>
+
+<div class="card">
+<h3>Music</h3>
+<p>Enjoy music bots and late night chill vibes.</p>
+</div>
+
+<div class="card">
+<h3>Level System</h3>
+<p>Earn XP and unlock cool aesthetic roles.</p>
+</div>
+
+<div class="card">
+<h3>Safe Space</h3>
+<p>Friendly moderation and safe environment.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- STAFF -->
+
+<section id="staff">
+
+<h1 class="title">Staff Team</h1>
+
+<div class="staff-grid">
+
+<div class="staff">
+<img src="https://i.pravatar.cc/200?img=1">
+<h2>Owner</h2>
+<p>Main Owner</p>
+</div>
+
+<div class="staff">
+<img src="https://i.pravatar.cc/200?img=2">
+<h2>Co Owner</h2>
+<p>Community Manager</p>
+</div>
+
+<div class="staff">
+<img src="https://i.pravatar.cc/200?img=3">
+<h2>Admin</h2>
+<p>Server Administrator</p>
+</div>
+
+<div class="staff">
+<img src="https://i.pravatar.cc/200?img=4">
+<h2>Staff</h2>
+<p>Moderator Team</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<h1 class="title">Gallery</h1>
+
+<div class="gallery">
+
+<img src="https://picsum.photos/500/300?1">
+<img src="https://picsum.photos/500/300?2">
+<img src="https://picsum.photos/500/300?3">
+<img src="https://picsum.photos/500/300?4">
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h1 class="title">Contact</h1>
+
+<div class="cards">
+
+<div class="card">
+<h3>Discord</h3>
+<p>discord.gg/ypCrNwZuGZ</p>
+</div>
+
+<div class="card">
+<h3>Server Name</h3>
+<p>നാവൽപഴം</p>
+</div>
+
+<div class="card">
+<h3>Status</h3>
+<p>Always Active 💜</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 നാവൽപഴം • All Rights Reserved</p>
+
+</footer>
+
+<!-- STAR ANIMATION -->
+
+<script>
+
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for(let i=0;i<250;i++){
+
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+radius:Math.random()*2,
+speed:Math.random()*1
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle='white';
+
+stars.forEach(star=>{
+
+ctx.beginPath();
+ctx.arc(star.x,star.y,star.radius,0,Math.PI*2);
+ctx.fill();
+
+star.y += star.speed;
+
+if(star.y > canvas.height){
+star.y = 0;
+star.x = Math.random()*canvas.width;
+}
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+window.addEventListener('resize',()=>{
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+});
+
+</script>
+
+</body>
+</html>
